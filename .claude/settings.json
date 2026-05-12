@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(rm -rf ~/*)",
+      "Bash(rm -rf /)",
+      "Bash(rm -rf $HOME*)",
+      "Bash(curl http*)",
+      "WebFetch(http://*)"
+    ]
+  }
+}

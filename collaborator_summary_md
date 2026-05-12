@@ -1,0 +1,17 @@
+# Luna 🌙 in the browser tab
+
+Done — the browser tab now shows **Luna 🌙 – Period Tracker** instead of the previous
+**Luna – Period Tracker**. Just the "Luna" part got the moon next to it; the
+"– Period Tracker" suffix stays for search-engine context.
+
+## How to verify
+
+1. Pull this branch and run `npm install` if you haven't already.
+2. Run `npm run dev` and open the local URL it prints (usually http://localhost:5173).
+3. Look at the **browser tab** at the top of the window — it should read
+   `Luna 🌙 – Period Tracker`.
+4. (Optional) Bookmark the page — the bookmark title will include the moon too.
+
+If you want the moon to also show up under the app icon when Luna is added to an
+iPhone home screen, let me know — that's a separate setting and I left it alone for
+this ticket, since adding emoji there changes how the icon label renders on iOS.
