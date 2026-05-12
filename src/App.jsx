@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Plus } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useTheme } from './hooks/useTheme';
 import {
@@ -191,6 +192,11 @@ function App() {
     setIsAddModalOpen(true);
   }
 
+  function handleOpenAddModal() {
+    setSelectedCalendarDate(null);
+    setIsAddModalOpen(true);
+  }
+
   const oldestFirst    = [...cycles].sort((a, b) => a.date.localeCompare(b.date));
   const averageDuration = calculateAverageDuration(cycles);
 
@@ -271,6 +277,22 @@ function App() {
       </div>
 
       {showPet && <Pet currentPhase={currentPhaseForPet} cycles={cycles} />}
+
+      <button
+        type="button"
+        onClick={handleOpenAddModal}
+        aria-label="Log entry"
+        title="Log entry"
+        className="fixed bottom-5 right-5 h-14 pl-4 pr-5 rounded-full flex items-center gap-2 font-semibold tracking-wide text-white shadow-2xl transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-transparent glow-pulse"
+        style={{
+          background: 'var(--luna-accent)',
+          zIndex: 60,
+          boxShadow: '0 10px 30px color-mix(in srgb, var(--luna-accent), transparent 55%)',
+        }}
+      >
+        <Plus className="h-5 w-5" strokeWidth={2.5} />
+        <span className="text-sm">Log entry</span>
+      </button>
     </div>
   );
 }
