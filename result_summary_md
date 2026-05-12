@@ -1,0 +1,59 @@
+# fix: simplify browser tab title to "Luna"
+
+## Change
+
+`index.html:6` — updated the `<title>` from `Luna – Period Tracker` to `Luna`.
+
+## Rationale
+
+The reporter asked: *"change title from Luna with emoticon TO Luna"*. This is the
+follow-up ("v2") to a previous title-change job (atlas job `5ca2cd14`) that added a
+moon emoji, making the tab read `Luna 🌙 – Period Tracker`. The reporter wants the
+title to be just `Luna` — no emoticon, no descriptive suffix. Setting it to plain
+`Luna` is the literal target they specified and naturally handles both cases:
+
+- If the v1 emoji change is also merged, this v2 change overwrites it with plain `Luna`.
+- On master as-is (no emoji yet), this drops the `– Period Tracker` suffix that the
+  reporter perceives as decoration alongside the word "Luna".
+
+## Files touched
+
+- `index.html` — 1-line change in the `<title>` tag.
+
+## What was deliberately left alone
+
+- `<meta name="apple-mobile-web-app-title" content="Luna" />` (`index.html:15`) was
+  already plain `Luna` — no change needed.
+- `manifest.name` in `vite.config.js:13` is still `Luna – Period Tracker`, and
+  `manifest.short_name` is `Luna`. The reporter's request was about the (visible)
+  page title, not the installed-PWA name shown under the home-screen icon. Touching
+  the manifest would change how Luna appears when installed as an app on iOS/Android,
+  which is a separate UX decision from the browser tab. Left out of scope.
+- The visible in-app `<h1>Luna</h1>` in `src/components/Header.jsx:51` (with the
+  `CalendarHeart` icon next to it) was not modified — the reporter said "title",
+  which conventionally refers to the `<title>` element / browser tab.
+
+## Tests
+
+No test framework is configured in this project (no `vitest`/`jest` dep, no test
+script in `package.json`). The change is a static-string edit in `index.html` with
+no runtime logic, so there is no seam where a regression test would meaningfully
+add coverage. `npm run lint` and `npm run build` are unaffected (build was not run
+locally because `node_modules` is not installed in this worktree; the change is a
+single text edit inside an existing `<title>` element and cannot affect the build).
+
+## Risks
+
+- Effectively none. Single static string in the HTML head.
+- Slight SEO regression: search engines previously had `Luna – Period Tracker` as
+  the page title; they will now index just `Luna`. The `<meta name="description">`
+  tag still describes what the app is, so the impact is minor. If SEO matters more
+  than the reporter's preference, worth a brief discussion — flagging here, not
+  reverting.
+
+## Out of scope (noted, not fixed)
+
+- PWA manifest name (`vite.config.js:13`) still includes `– Period Tracker`. If the
+  reporter wants brand consistency between the browser tab and the installed-app
+  name, file a separate ticket — changing the manifest name affects how the app
+  label renders on installed-PWA contexts and deserves its own decision.

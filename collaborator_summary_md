@@ -1,0 +1,21 @@
+# Browser tab title is now just "Luna"
+
+Done — the browser tab now reads simply **Luna**, with no extra characters or
+suffix. Previously it read `Luna – Period Tracker` (and on the v1 branch, `Luna 🌙
+– Period Tracker`).
+
+## How to verify
+
+1. Pull this branch and run `npm install` if you haven't already.
+2. Run `npm run dev` and open the local URL it prints (usually http://localhost:5173).
+3. Look at the **browser tab** at the top of the window — it should read just
+   `Luna` (no dash, no "Period Tracker", no moon emoji).
+4. (Optional) Bookmark the page — the bookmark title will be `Luna`.
+
+## A heads-up
+
+The app's installed name (when you "Add to Home Screen" on a phone, or install it
+as a desktop app) is still `Luna – Period Tracker`. That's a separate setting from
+the browser tab. I left it alone because changing it affects how the app's icon
+gets labelled on phones — let me know if you'd like that updated too and I'll open
+a follow-up ticket.
