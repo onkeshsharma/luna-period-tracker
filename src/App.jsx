@@ -1,3 +1,4 @@
+/** Luna Period Tracker — main app shell. */
 import React, { useState, useEffect } from 'react';
 import { Plus } from 'lucide-react';
 import confetti from 'canvas-confetti';
