@@ -275,6 +275,12 @@ function App() {
             />
           );
         })}
+        <p
+          className="text-center text-xs mt-8 mb-2 px-4"
+          style={{ color: 'var(--luna-text-3)' }}
+        >
+          © 2026 Luna Period Tracker
+        </p>
       </div>
 
       {showPet && <Pet currentPhase={currentPhaseForPet} cycles={cycles} />}
